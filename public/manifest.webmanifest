@@ -1,0 +1,21 @@
+{
+  "name": "VitalSense — AI-Powered Patient Health Portal",
+  "short_name": "VitalSense",
+  "description": "AI health screening, daily care tracking, emergency guidance and hospital finder for Pakistan. English, Urdu, Sindhi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#087F8C",
+  "lang": "en",
+  "icons": [
+    { "src": "/vitalsense-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/vitalsense-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/vitalsense-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Emergency Help", "url": "/#/emergency", "description": "Emergency numbers and guidance" },
+    { "name": "Start Screening", "url": "/#/screening", "description": "AI health screening" },
+    { "name": "Medicine Reminders", "url": "/#/meds", "description": "Today's doses" },
+    { "name": "Health Monitor", "url": "/#/vitals", "description": "Log blood pressure and sugar" }
+  ]
+}

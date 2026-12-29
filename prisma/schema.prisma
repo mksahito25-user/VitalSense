@@ -1,0 +1,396 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Enum-like fields are Strings validated with zod at the API layer.
+
+// ────────────────────────────── Identity & Access ─────────────────────────────
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  emailVerified  Boolean  @default(false)
+  isActive       Boolean  @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile            PatientProfile?
+  sessions           Session[]
+  passwordResets     PasswordReset[]
+  consentRecords     ConsentRecord[]
+  screenings         Screening[]
+  reports            Report[]
+  emergencyContacts  EmergencyContact[]
+  familyProfiles     FamilyProfile[]
+  auditLogs          AuditLog[]
+  shareLinks         ShareLink[]
+  vitals             VitalReading[]
+  medications        Medication[]
+  medicationLogs     MedicationLog[]
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  tokenHash   String   @unique
+  userAgent   String?
+  ipHash      String?
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  revokedAt   DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordReset {
+  id          String   @id @default(cuid())
+  userId      String
+  codeHash    String
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ────────────────────────────── Patient Domain ────────────────────────────────
+
+model PatientProfile {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  dateOfBirth           DateTime?
+  age                   Int?
+  gender                String? // male | female | other | prefer_not_to_say
+  city                  String?
+  preferredLanguage     String   @default("en") // en | ur | sd
+  phone                 String?
+  medicalHistory        String?
+  existingConditions    String?
+  allergies             String?
+  currentMedications    String?
+  bloodGroup            String?
+  onboardingCompleted   Boolean  @default(false)
+  reminderPreference    String   @default("none") // none | daily | weekly
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FamilyProfile {
+  id          String   @id @default(cuid())
+  userId      String // owner (account holder)
+  name        String
+  relationship String // spouse | child | parent | sibling | other
+  age         Int?
+  gender      String?
+  notes       String?
+  accessLevel String   @default("owner_only") // owner_only | shared_with_consent
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  screenings Screening[]
+
+  @@index([userId])
+}
+
+model ConsentRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String // terms | privacy | health_data | location | ai_processing
+  granted   Boolean
+  version   String   @default("1.0")
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+model EmergencyContact {
+  id           String  @id @default(cuid())
+  userId       String
+  name         String
+  phone        String
+  relationship String?
+  isPrimary    Boolean @default(false)
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ────────────────────────────── Screening Domain ──────────────────────────────
+
+model Screening {
+  id            String    @id @default(cuid())
+  code          String    @unique // human-friendly e.g. SS-2026-XXXXXX
+  userId        String
+  familyProfileId String?
+  subjectType   String    @default("self") // self | family
+  subjectName   String?
+  method        String // voice | text | checklist
+  language      String    @default("en")
+  status        String    @default("in_progress") // in_progress | completed | cancelled
+  transcript    String? // raw narration / editable transcript
+  extracted     String? // JSON: AI symptom extraction payload
+  messages      String? // JSON: chat history for text screening
+  answers       String? // JSON: structured answers from checklist/follow-ups
+  selectedSymptoms String? // JSON: symptom ids
+  bodyRegions   String? // JSON: body regions selected
+  createdVia    String? // web | pwa
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyProfile  FamilyProfile? @relation(fields: [familyProfileId], references: [id], onDelete: SetNull)
+  answersList    ScreeningAnswer[]
+  triageResults  TriageResult[]
+  reports        Report[]
+  followUps      FollowUp[]
+
+  @@index([userId, status])
+  @@index([userId, createdAt])
+}
+
+model ScreeningAnswer {
+  id          String   @id @default(cuid())
+  screeningId String
+  questionId  String
+  questionEn  String
+  answerValue String // string | number | boolean serialized
+  answeredAt  DateTime @default(now())
+
+  screening Screening @relation(fields: [screeningId], references: [id], onDelete: Cascade)
+
+  @@index([screeningId])
+}
+
+model Symptom {
+  id        String @id // stable slug e.g. "fever"
+  nameEn    String
+  nameUr    String
+  nameSd    String
+  category  String
+  bodyRegion String
+  isActive  Boolean @default(true)
+}
+
+model TriageResult {
+  id                  String   @id @default(cuid())
+  screeningId         String
+  urgency             String // emergency | urgent | needs_attention | lower_urgency
+  protocolVersion     String // e.g. SS-TRIAGE-2026.11-draft1
+  engine              String // rule_engine | rule_engine_plus_llm_explain
+  summary             String
+  reasoning           String
+  possibleExplanations String // JSON string[]
+  redFlags            String // JSON string[]
+  recommendedSteps    String // JSON string[]
+  emergencyGuidance   String?
+  llmExplained        Boolean  @default(false)
+  createdAt           DateTime @default(now())
+
+  screening Screening @relation(fields: [screeningId], references: [id], onDelete: Cascade)
+
+  @@index([screeningId])
+}
+
+model ClinicalProtocol {
+  id          String   @id @default(cuid())
+  key         String // e.g. red_flags.cardiac
+  version     String
+  title       String
+  definition  String // JSON rule definition
+  status      String   @default("draft") // draft | approved
+  approvedBy  String?
+  approvedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  @@unique([key, version])
+}
+
+// ────────────────────────────── Facilities ────────────────────────────────────
+
+model Hospital {
+  id            String  @id @default(cuid())
+  externalRef   String? // e.g. Google Place ID when live integration is on
+  name          String
+  city          String
+  address       String
+  phone         String?
+  lat           Float
+  lng           Float
+  type          String // government | private | clinic | diagnostic_lab
+  services      String // JSON string[]
+  isEmergency   Boolean @default(false)
+  is24x7        Boolean @default(false)
+  verified      Boolean @default(false)
+  source        String  @default("starter_list") // starter_list | google_places
+  dataNote      String? // shown next to unverified records
+  createdAt     DateTime @default(now())
+
+  @@index([city])
+  @@index([type])
+}
+
+// ────────────────────────────── Reports & Sharing ─────────────────────────────
+
+model Report {
+  id          String   @id @default(cuid())
+  userId      String
+  screeningId String?
+  familyProfileId String?
+  type        String // screening_report | doctor_summary | user_upload
+  title       String
+  fileFormat  String   @default("pdf")
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  screening Screening? @relation(fields: [screeningId], references: [id], onDelete: SetNull)
+  shareLinks ShareLink[]
+
+  @@index([userId, type])
+}
+
+model ShareLink {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  reportId  String
+  userId    String
+  kind      String   @default("doctor_summary") // doctor_summary | screening_report
+  expiresAt DateTime
+  revokedAt DateTime?
+  viewCount Int      @default(0)
+  createdAt DateTime @default(now())
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+}
+
+// ────────────────────────────── Follow-ups ────────────────────────────────────
+
+model FollowUp {
+  id            String   @id @default(cuid())
+  screeningId   String
+  userId        String
+  status        String // improving | unchanged | worsening | new_symptoms
+  newSymptoms   String? // JSON string[]
+  severityScore Int? // 1-10 self-report
+  notes         String?
+  autoAssessment String? // JSON: updated safety note from rule engine
+  createdAt     DateTime @default(now())
+
+  screening Screening @relation(fields: [screeningId], references: [id], onDelete: Cascade)
+
+  @@index([screeningId, createdAt])
+}
+
+// ────────────────────────────── Education ─────────────────────────────────────
+
+model HealthArticle {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  category   String // fever | dengue | diabetes | blood_pressure | dehydration | respiratory | nutrition | preventive
+  titleEn    String
+  titleUr    String
+  titleSd    String
+  bodyEn     String
+  bodyUr     String
+  bodySd     String
+  readMinutes Int    @default(3)
+  reviewedNote String @default("Draft — pending clinical review")
+  reviewedAt DateTime?
+  isPublished Boolean @default(true)
+  createdAt  DateTime @default(now())
+}
+
+// ────────────────────────────── Daily Care: Vitals & Medicines ───────────────
+
+// One row per measurement the patient logs at home (Health Monitor).
+// kind: bp | sugar | weight | temp | pulse. BP uses sys/dia (+pulse);
+// the others use `value` (sugar mg/dL, weight kg, temperature °C).
+model VitalReading {
+  id      String   @id @default(cuid())
+  userId  String
+  kind    String
+  sys     Int?
+  dia     Int?
+  value   Float?
+  state   String? // sugar context: fasting | random | post_meal
+  stage   String? // computed zone key at save time, e.g. bp_stage2
+  note    String?
+  takenAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind, takenAt])
+}
+
+// A medicine the patient wants reminders for (Dawa Yaad).
+model Medication {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  dose      String? // free text, e.g. "1 tablet"
+  times     String // JSON string[] of "HH:MM" 24h slots
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs  MedicationLog[]
+
+  @@index([userId, active])
+}
+
+// One row per dose per day. doseKey repeats the slot time so a medicine with
+// several daily times logs each slot separately.
+model MedicationLog {
+  id           String   @id @default(cuid())
+  medicationId String
+  userId       String
+  doseKey      String // "HH:MM"
+  day          String // "YYYY-MM-DD" in the patient's local time
+  status       String // taken | skipped
+  loggedAt     DateTime @default(now())
+
+  medication Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([medicationId, doseKey, day])
+  @@index([userId, day])
+}
+
+// ────────────────────────────── Audit ─────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String // e.g. auth.login, screening.create, report.download
+  entity    String?
+  entityId  String?
+  meta      String? // JSON
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action])
+}

@@ -1,0 +1,610 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --font-inter: "Inter Variable";
+  --font-display: "Space Grotesk Variable";
+  --font-urdu-nastaliq: "Noto Nastaliq Urdu";
+  --font-urdu-naskh: "Noto Naskh Arabic Variable";
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-soft: var(--teal-soft);
+  --color-medblue: var(--medblue);
+  --color-navy: var(--navy);
+  --color-slatebody: var(--slatebody);
+  --color-peach: var(--peach);
+  --color-mint: var(--mint);
+  --color-lav: var(--lav);
+  --color-urgency-emergency: var(--urgency-emergency);
+  --color-urgency-urgent: var(--urgency-urgent);
+  --color-urgency-attention: var(--urgency-attention);
+  --color-urgency-low: var(--urgency-low);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* SehatSaathi palette */
+  --teal: #087F8C;
+  --teal-deep: #056471;
+  --teal-soft: #E6F4F5;
+  --medblue: #2563A6;
+  --navy: #172B3A;
+  --slatebody: #64748B;
+  --peach: #FFDCC8;
+  --mint: #CDEFE3;
+  --lav: #E4DEFA;
+  --urgency-emergency: #DC2626;
+  --urgency-urgent: #D97706;
+  --urgency-attention: #2563A6;
+  --urgency-low: #059669;
+
+  /* shadcn token mapping */
+  --background: #F8FAFC;
+  --foreground: #172B3A;
+  --card: #FFFFFF;
+  --card-foreground: #172B3A;
+  --popover: #FFFFFF;
+  --popover-foreground: #172B3A;
+  --primary: #087F8C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E6F4F5;
+  --secondary-foreground: #056471;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #E6F4F5;
+  --accent-foreground: #056471;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #087F8C;
+  --chart-1: #087F8C;
+  --chart-2: #2563A6;
+  --chart-3: #F59E0B;
+  --chart-4: #10B981;
+  --chart-5: #DC2626;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #172B3A;
+  --sidebar-primary: #087F8C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E6F4F5;
+  --sidebar-accent-foreground: #056471;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #087F8C;
+}
+
+.dark {
+  --background: #0B1620;
+  --foreground: #E6EEF4;
+  --card: #101E2B;
+  --card-foreground: #E6EEF4;
+  --popover: #101E2B;
+  --popover-foreground: #E6EEF4;
+  --primary: #0FA3B1;
+  --primary-foreground: #FFFFFF;
+  --secondary: #16303D;
+  --secondary-foreground: #BFE3E7;
+  --muted: #142430;
+  --muted-foreground: #8CA3B5;
+  --accent: #16303D;
+  --accent-foreground: #BFE3E7;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1E3242;
+  --input: #1E3242;
+  --ring: #0FA3B1;
+  --teal: #0FA3B1;
+  --teal-deep: #0C8794;
+  --teal-soft: #122E38;
+  --navy: #E6EEF4;
+  --slatebody: #AEBFCE;
+  --medblue: #7FB2E8;
+  --sidebar: #101E2B;
+  --sidebar-foreground: #E6EEF4;
+  --sidebar-primary: #0FA3B1;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #16303D;
+  --sidebar-accent-foreground: #BFE3E7;
+  --sidebar-border: #1E3242;
+  --sidebar-ring: #0FA3B1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--teal) 22%, transparent);
+  }
+}
+
+/* ── SehatSaathi custom utilities ─────────────────────────────── */
+
+.font-urdu {
+  font-family: var(--font-urdu-nastaliq), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  line-height: 2.1;
+}
+
+.font-sindhi {
+  font-family: var(--font-urdu-naskh), "Noto Naskh Arabic", "MB Sindhi", "Lateef", serif;
+  line-height: 1.9;
+}
+
+.ss-hero-gradient {
+  background: linear-gradient(135deg, #087F8C 0%, #0AA0AF 45%, #2563A6 100%);
+}
+
+.ss-soft-gradient {
+  background: linear-gradient(160deg, #E6F4F5 0%, #F8FAFC 55%, #EEF3FB 100%);
+}
+
+.ss-card {
+  @apply bg-card border border-border/70 rounded-2xl;
+  box-shadow: 0 1px 2px rgba(23, 43, 58, 0.04), 0 8px 24px -12px rgba(23, 43, 58, 0.10);
+}
+
+.ss-card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.ss-card-hover:hover {
+  box-shadow: 0 2px 4px rgba(23, 43, 58, 0.06), 0 16px 32px -16px rgba(8, 127, 140, 0.25);
+  transform: translateY(-1px);
+}
+
+.ss-pulse-ring {
+  animation: ssPulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes ssPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+}
+
+.ss-rec-dot {
+  animation: ssBlink 1.1s steps(2, start) infinite;
+}
+@keyframes ssBlink {
+  to { visibility: hidden; }
+}
+
+.ss-wave span {
+  display: inline-block;
+  width: 3px;
+  margin-inline-end: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: ssWave 1s ease-in-out infinite;
+}
+.ss-wave span:nth-child(2) { animation-delay: 0.12s; }
+.ss-wave span:nth-child(3) { animation-delay: 0.24s; }
+.ss-wave span:nth-child(4) { animation-delay: 0.36s; }
+.ss-wave span:nth-child(5) { animation-delay: 0.48s; }
+@keyframes ssWave {
+  0%, 100% { height: 6px; }
+  50% { height: 20px; }
+}
+
+.ss-fade-up {
+  animation: ssFadeUp 0.35s ease both;
+}
+@keyframes ssFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* thin, subtle scrollbars for long lists */
+.ss-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.ss-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 6px; }
+.ss-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* leaflet: keep behind modals, rounded container */
+.leaflet-container { font-family: inherit; z-index: 0; }
+.ss-map .leaflet-container { border-radius: 1rem; }
+
+/* ── Dark theme refinements ───────────────────────────────────── */
+.dark .ss-soft-gradient { background: linear-gradient(160deg, #122E38 0%, #0B1620 55%, #0F1B2E 100%); }
+.dark .ss-scroll::-webkit-scrollbar-thumb { background: #2A4256; border-radius: 6px; }
+/* OSM light tiles → calm dark map */
+.dark .ss-map .leaflet-tile { filter: invert(1) hue-rotate(185deg) brightness(0.88) contrast(0.92) saturate(0.55); }
+.dark .ss-map .leaflet-control-attribution { background: rgba(11, 22, 32, 0.7); color: #8CA3B5; }
+.dark .ss-map .leaflet-control-attribution a { color: #BFE3E7; }
+
+/* Soft tinted chips keep their meaning in dark without touching every file */
+.dark .bg-red-50 { background-color: color-mix(in srgb, #DC2626 15%, transparent); }
+.dark .text-red-700, .dark .text-red-900 { color: #FCA5A5; }
+.dark .text-red-800 { color: #FCA5A5; }
+.dark .border-red-100, .dark .border-red-200 { border-color: rgba(220, 38, 38, 0.28); }
+.dark .bg-amber-50 { background-color: color-mix(in srgb, #D97706 15%, transparent); }
+.dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-900 { color: #FCD34D; }
+.dark .border-amber-200 { border-color: rgba(217, 119, 6, 0.32); }
+.dark .bg-blue-50 { background-color: color-mix(in srgb, #2563A6 18%, transparent); }
+.dark .text-\[\#2563A6\] { color: #93C5FD; }
+.dark .bg-emerald-50, .dark .bg-green-50 { background-color: color-mix(in srgb, #059669 15%, transparent); }
+.dark .text-emerald-600, .dark .text-emerald-700 { color: #6EE7B7; }
+.dark .border-emerald-200 { border-color: rgba(5, 150, 105, 0.3); }
+.dark .bg-slate-50 { background-color: color-mix(in srgb, #94A3B8 12%, transparent); }
+.dark .text-slate-600, .dark .text-slate-700 { color: #CBD5E1; }
+.dark .border-slate-200 { border-color: rgba(148, 163, 184, 0.25); }
+
+/* ── Dark legibility fixes (round 2) ───────────────────────────── */
+/* Pastel icon tiles that fade “to white” turn into calm dark tiles. */
+.dark .to-white { --tw-gradient-to: rgba(16, 30, 43, 0); }
+.dark .from-\[\#E6F4F5\] { --tw-gradient-from: rgba(15, 163, 177, 0.22); }
+.dark .from-\[\#E4DEFA\] { --tw-gradient-from: rgba(139, 92, 246, 0.24); }
+.dark .from-\[\#CDEFE3\] { --tw-gradient-from: rgba(16, 185, 129, 0.22); }
+.dark .from-teal-50, .dark .from-teal-100 { --tw-gradient-from: rgba(15, 163, 177, 0.22); }
+.dark .from-sky-100 { --tw-gradient-from: rgba(59, 130, 246, 0.22); }
+.dark .from-violet-100 { --tw-gradient-from: rgba(139, 92, 246, 0.24); }
+.dark .from-amber-100 { --tw-gradient-from: rgba(217, 119, 6, 0.22); }
+.dark .from-teal-50.to-white,
+.dark .from-teal-100.to-white,
+.dark .from-sky-100.to-white,
+.dark .from-violet-100.to-white,
+.dark .from-amber-100.to-white,
+.dark .from-\[\#E6F4F5\].to-white,
+.dark .from-\[\#E4DEFA\].to-white,
+.dark .from-\[\#CDEFE3\].to-white { --tw-gradient-to: rgba(16, 30, 43, 0) 100%; }
+/* colored icon text on those tiles brightens so it stays readable */
+.dark .text-\[\#087F8C\] { color: #4FC3D0; }
+.dark .text-violet-600 { color: #B29BFF; }
+.dark .text-emerald-600 { color: #6EE7B7; }
+.dark .text-amber-600 { color: #FCD34D; }
+.dark .border-teal-100, .dark .border-teal-200 { border-color: rgba(15, 163, 177, 0.3); }
+.dark .border-violet-200 { border-color: rgba(139, 92, 246, 0.3); }
+.dark .border-sky-200 { border-color: rgba(59, 130, 246, 0.3); }
+/* chat bubbles and small white surfaces stay readable, not glaring */
+.dark .bg-white\/80 { background-color: rgba(22, 48, 61, 0.92); }
+.dark .bg-white\/70 { background-color: rgba(22, 48, 61, 0.78); }
+.dark .bg-white\/60 { background-color: rgba(22, 48, 61, 0.7); }
+.dark .border-white { border-color: rgba(255, 255, 255, 0.12); }
+.dark .hover\:bg-white\/70:hover { background-color: rgba(22, 48, 61, 0.85); }
+.dark .hover\:bg-white\/60:hover { background-color: rgba(22, 48, 61, 0.75); }
+/* light gradient washes used on stat rows calm down in dark */
+.dark .from-\[\#EFF9F7\] { --tw-gradient-from: rgba(15, 163, 177, 0.16); }
+.dark .from-teal-500\/10 { --tw-gradient-from: rgba(15, 163, 177, 0.14); }
+.dark .text-teal-700, .dark .text-teal-800 { color: #7FD6DF; }
+.dark .text-blue-700, .dark .text-blue-800 { color: #9CC5F8; }
+.dark .text-indigo-700 { color: #A5B4FC; }
+
+/* ── Dark legibility fixes (round 3) ───────────────────────────── */
+/* opaque white surfaces that slipped through earlier rounds */
+.dark .bg-white\/85 { background-color: rgba(22, 48, 61, 0.92); }
+.dark .bg-white\/90 { background-color: rgba(22, 48, 61, 0.94); }
+/* sky tinted banners (info) keep their meaning in dark */
+.dark .bg-sky-50 { background-color: color-mix(in srgb, #2563A6 15%, transparent); }
+.dark .text-sky-600, .dark .text-sky-700, .dark .text-sky-900 { color: #7CC7F5; }
+.dark .border-sky-200 { border-color: rgba(59, 130, 246, 0.3); }
+/* red icons on dark red tinted surfaces stay readable */
+.dark .text-red-600 { color: #F87171; }
+/* violet/amber/cyan/lime/rose tiles used by topic chips */
+.dark .bg-rose-100 { background-color: color-mix(in srgb, #E11D48 16%, transparent); }
+.dark .bg-cyan-100 { background-color: color-mix(in srgb, #06B6D4 16%, transparent); }
+.dark .bg-lime-100 { background-color: color-mix(in srgb, #65A30D 18%, transparent); }
+.dark .bg-teal-100 { background-color: color-mix(in srgb, #0FA3B1 16%, transparent); }
+.dark .bg-violet-100 { background-color: color-mix(in srgb, #8B5CF6 16%, transparent); }
+.dark .bg-red-100 { background-color: color-mix(in srgb, #DC2626 18%, transparent); }
+.dark .bg-amber-100 { background-color: color-mix(in srgb, #D97706 16%, transparent); }
+.dark .bg-blue-100 { background-color: color-mix(in srgb, #2563A6 18%, transparent); }
+.dark .bg-emerald-100 { background-color: color-mix(in srgb, #059669 16%, transparent); }
+.dark .bg-sky-100 { background-color: color-mix(in srgb, #3B82F6 16%, transparent); }
+.dark .text-rose-600 { color: #FB7185; }
+.dark .text-fuchsia-600 { color: #F0ABFC; }
+.dark .bg-fuchsia-100 { background-color: color-mix(in srgb, #D946EF 16%, transparent); }
+.dark .text-cyan-600 { color: #67E8F9; }
+.dark .text-lime-600 { color: #BEF264; }
+.dark .text-teal-600 { color: #4FC3D0; }
+.dark .text-violet-300 { color: #C4B5FD; }
+
+/* scan-station spotlight behind the 2D body figure */
+.ss-body-spot {
+  background: radial-gradient(ellipse 62% 44% at 50% 45%, rgba(255, 255, 255, 0.9), transparent 72%);
+}
+.dark .ss-body-spot {
+  background: radial-gradient(ellipse 62% 44% at 50% 45%, rgba(95, 208, 222, 0.14), transparent 72%);
+}
+
+/* clinical monitor grid behind the 2D body figure (echoes the VitalPulse hero) */
+.ss-body-grid {
+  background-image:
+    linear-gradient(rgba(8, 127, 140, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 140, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 46%, black 38%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 46%, black 38%, transparent 100%);
+}
+.dark .ss-body-grid {
+  background-image:
+    linear-gradient(rgba(125, 211, 220, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 220, 0.075) 1px, transparent 1px);
+}
+
+/* print styles for report view */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* ── SehatSaathi “AI-feel” design layer ─────────────────────────── */
+
+/* Display font for big friendly headings (loaded in layout.tsx) */
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Pastel aurora page background — soft lavender/peach/mint mesh like the
+   reference shots; sits behind everything, cards float above it. */
+.ss-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 30rem at 8% -6%, rgba(228, 222, 250, 0.75), transparent 60%),
+    radial-gradient(40rem 26rem at 96% 4%, rgba(255, 220, 200, 0.6), transparent 62%),
+    radial-gradient(44rem 30rem at 50% 108%, rgba(205, 239, 227, 0.65), transparent 64%),
+    radial-gradient(30rem 22rem at 78% 68%, rgba(230, 244, 245, 0.8), transparent 60%);
+}
+.dark .ss-aurora {
+  background:
+    radial-gradient(46rem 30rem at 8% -6%, rgba(64, 58, 110, 0.35), transparent 60%),
+    radial-gradient(40rem 26rem at 96% 4%, rgba(96, 62, 48, 0.3), transparent 62%),
+    radial-gradient(44rem 30rem at 50% 108%, rgba(24, 78, 62, 0.3), transparent 64%);
+}
+
+/* Glassmorphism card */
+.ss-glass {
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 2px rgba(23, 43, 58, 0.05), 0 18px 40px -22px rgba(23, 43, 58, 0.22);
+}
+.dark .ss-glass {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* AI orb — the breathing gradient sphere */
+.ss-orb {
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 72% 78%, rgba(37, 99, 166, 0.9), rgba(37, 99, 166, 0) 58%),
+    conic-gradient(from 210deg, #087F8C, #2563A6, #8B5CF6, #EC4899, #F59E0B, #10B981, #087F8C);
+  filter: saturate(1.15);
+  animation: ssOrbFloat 6s ease-in-out infinite;
+  position: relative;
+}
+.ss-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,0.85), transparent 34%);
+  mix-blend-mode: screen;
+}
+@keyframes ssOrbFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.035); }
+}
+.ss-orb-listening { animation: ssOrbPulse 1.5s ease-in-out infinite; }
+@keyframes ssOrbPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(8, 127, 140, 0.28); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(8, 127, 140, 0); }
+}
+
+/* Shimmering “AI” badge text */
+.ss-shimmer-text {
+  background: linear-gradient(100deg, #087F8C 20%, #8B5CF6 42%, #EC4899 58%, #087F8C 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ssShimmer 3.2s linear infinite;
+}
+@keyframes ssShimmer {
+  to { background-position: -220% 0; }
+}
+
+/* VitalSense pulse loader — the heartbeat line draws itself */
+.ss-pulse-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ssPulseDraw 1.7s cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+@keyframes ssPulseDraw {
+  0% { stroke-dashoffset: 100; opacity: 0.25; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0.25; }
+}
+
+/* AI badge dot — slow color breathing, distinct from any icon */
+.ss-ai-dot { animation: ssAiDot 3.2s ease-in-out infinite; }
+@keyframes ssAiDot {
+  0%, 100% { transform: scale(1); filter: hue-rotate(0deg); }
+  50% { transform: scale(0.82); filter: hue-rotate(40deg); }
+}
+.ss-ai-dot-ring { animation: ssAiRing 2.4s ease-out infinite; }
+@keyframes ssAiRing {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  75% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* AI thinking dots */
+.ss-thinking span {
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-inline-end: 4px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ssThink 1.2s ease-in-out infinite;
+}
+.ss-thinking span:nth-child(2) { animation-delay: 0.15s; }
+.ss-thinking span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ssThink {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Pain marker halo on the body map */
+.ss-pain-halo {
+  animation: ssPainHalo 1.6s ease-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes ssPainHalo {
+  0% { transform: scale(0.6); opacity: 0.45; }
+  80% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Hatched progress texture (reference-shot style) */
+.ss-hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 6px);
+}
+.ss-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+
+/* Floating dock (mobile bottom nav) */
+.ss-dock {
+  background: color-mix(in srgb, #FFFFFF 78%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 34px -12px rgba(23, 43, 58, 0.28), 0 2px 8px rgba(23, 43, 58, 0.06);
+}
+.dark .ss-dock {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Voice waveform bars (glass style) */
+.ss-wave-glass span {
+  display: inline-block;
+  width: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #FFFFFF, #E6F4F5);
+  box-shadow: inset 0 0 0 1px rgba(8, 127, 140, 0.14), 0 2px 6px rgba(23, 43, 58, 0.08);
+  animation: ssWaveGlass 1.05s ease-in-out infinite;
+}
+.ss-wave-glass span:nth-child(2) { animation-delay: 0.1s; }
+.ss-wave-glass span:nth-child(3) { animation-delay: 0.2s; }
+.ss-wave-glass span:nth-child(4) { animation-delay: 0.3s; }
+.ss-wave-glass span:nth-child(5) { animation-delay: 0.4s; }
+.ss-wave-glass span:nth-child(6) { animation-delay: 0.5s; }
+.ss-wave-glass span:nth-child(7) { animation-delay: 0.6s; }
+@keyframes ssWaveGlass {
+  0%, 100% { height: 14px; }
+  50% { height: 42px; }
+}
+
+/* Animated gradient border for AI-primary buttons */
+.ss-ai-ring {
+  position: relative;
+  isolation: isolate;
+}
+.ss-ai-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--ss-angle, 0deg), #087F8C, #2563A6, #8B5CF6, #EC4899, #087F8C);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ssRotate 4s linear infinite;
+  z-index: -1;
+}
+@property --ss-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ssRotate {
+  to { --ss-angle: 360deg; }
+}
+
+/* Shimmering skeleton placeholder (loading-ui pattern) */
+.ss-skel {
+  position: relative;
+  overflow: hidden;
+}
+.ss-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: ssSkel 1.4s ease infinite;
+}
+.dark .ss-skel::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+}
+@keyframes ssSkel {
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-orb, .ss-orb-listening, .ss-shimmer-text, .ss-ai-ring::before,
+  .ss-pain-halo, .ss-wave-glass span, .ss-thinking span, .ss-pulse-ring, .ss-wave span,
+  .ss-ai-dot, .ss-ai-dot-ring, .ss-pulse-draw, .ss-skel::after {
+    animation: none !important;
+  }
+}
+
+/* ss-token-check */
+
+/* rebuild-marker-2026 */

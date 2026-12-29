@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: vitalsense
+          POSTGRES_PASSWORD: vitalsense
+          POSTGRES_DB: vitalsense
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vitalsense" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://vitalsense:vitalsense@localhost:5432/vitalsense
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:migrate
+      - name: Schema matches migrations
+        run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+      - run: npm run build
+      - name: End-to-end API tests
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000 >/dev/null && break; sleep 1; done
+          npm run test:e2e
